@@ -228,7 +228,7 @@ function renderSvg(data) {
   const rightW = bx + bw - 18 - rightX;
   const rightH = statH * 2 + 12;
 
-  const PALETTE = ["#FF6600", "#F5F0E6", "#4CC38A", "#CC5200", "#A69E92", "#6E6860"];
+  const PALETTE = ["#FF6600", "#F5F0E6", "#4CC38A", "#D99B52", "#A69E92", "#6E6860"];
   const barX = rightX + 16;
   const barY = topY + 42;
   const barW = rightW - 32; // 546px exact
@@ -273,7 +273,7 @@ function renderSvg(data) {
     const fill = PALETTE[langIdx % PALETTE.length];
     for (let c = 0; c < counts[langIdx]; c++) {
       const cx = innerX + cellIdx * (cellW + cellGap);
-      ledCells.push(`<rect x="${cx}" y="${innerY}" width="${cellW}" height="${cellH}" fill="${fill}"/>`);
+      ledCells.push(`<rect x="${cx}" y="${innerY}" width="${cellW}" height="${cellH}" fill="${fill}" shape-rendering="crispEdges"/>`);
       cellIdx += 1;
     }
   });
@@ -363,7 +363,7 @@ function renderSvg(data) {
     <text x="${rightX + 27}" y="${topY + 18}" fill="#F5F0E6" font-family="${MONO}" font-size="10.5" font-weight="600" letter-spacing="0.6">LANGUAGE DISTRIBUTION // SEGMENTED VU</text>
     <text x="${rightX + rightW - 14}" y="${topY + 18}" text-anchor="end" fill="#A69E92" font-family="${MONO}" font-size="9.5">OWNED PUBLIC REPOS</text>
 
-    <rect x="${barX}" y="${barY}" width="${barW}" height="${barH}" fill="#0B0A09" stroke="rgba(245,240,230,0.16)" stroke-width="1"/>
+    <rect x="${barX}" y="${barY}" width="${barW}" height="${barH}" fill="#0B0A09" stroke="rgba(245,240,230,0.16)" stroke-width="1" shape-rendering="crispEdges"/>
     ${segRects}
     ${legendSvg}
 
