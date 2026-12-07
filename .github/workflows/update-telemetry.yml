@@ -20,20 +20,20 @@ jobs:
         with:
           node-version: "22"
 
-      - name: Generate live GitHub telemetry SVG
+      - name: Generate live GitHub telemetry & 52-week heatmap SVGs
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_TOKEN: ${{ secrets.PROFILE_TOKEN || secrets.GITHUB_TOKEN }}
           GITHUB_USERNAME: Bobogeng
         run: node scripts/generate-github-telemetry.mjs
 
-      - name: Commit updated telemetry SVG if changed
+      - name: Commit updated telemetry SVGs if changed
         run: |
-          if git diff --quiet assets/github-telemetry.svg; then
+          if git diff --quiet assets/github-telemetry.svg assets/contribution-heatmap.svg; then
             echo "No telemetry changes."
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add assets/github-telemetry.svg
-          git commit -m "chore(telemetry): refresh live GitHub telemetry SVG"
+          git add assets/github-telemetry.svg assets/contribution-heatmap.svg
+          git commit -m "chore(telemetry): refresh live GitHub telemetry & heatmap SVGs"
           git push

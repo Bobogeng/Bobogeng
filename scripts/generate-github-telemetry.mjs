@@ -21,6 +21,7 @@ if (!TOKEN) {
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const OUT_FILE = path.resolve(__dirname, "../assets/github-telemetry.svg");
+const HEATMAP_FILE = path.resolve(__dirname, "../assets/contribution-heatmap.svg");
 
 const MONO =
   "ui-monospace, SFMono-Regular, 'Cascadia Mono', 'JetBrains Mono', Menlo, Monaco, Consolas, monospace";
@@ -32,6 +33,13 @@ const QUERY = `
       contributionsCollection {
         contributionCalendar {
           totalContributions
+          weeks {
+            contributionDays {
+              date
+              contributionCount
+              weekday
+            }
+          }
         }
         totalCommitContributions
         totalPullRequestContributions
@@ -168,6 +176,8 @@ async function fetchTelemetry() {
       }
     : { name: "me", lang: "TypeScript", pushed: new Date().toISOString().slice(0, 10) };
 
+  const calendarWeeks = user.contributionsCollection?.contributionCalendar?.weeks || [];
+
   return {
     totalContributions,
     totalCommits,
@@ -175,6 +185,7 @@ async function fetchTelemetry() {
     totalPrs,
     languages,
     latestRepo,
+    calendarWeeks,
     syncedDate: new Date().toISOString().slice(0, 10),
   };
 }
@@ -385,7 +396,193 @@ function renderSvg(data) {
 `;
 }
 
+function renderHeatmapSvg(data) {
+  const w = 1120;
+  const h = 250;
+  const pad = 10;
+  const bx = pad;
+  const by = pad;
+  const bw = w - 2 * pad;
+  const bh = h - 2 * pad;
+  const hdrH = 36;
+
+  const weeks = (data.calendarWeeks || []).slice(-53);
+  const allDays = weeks.flatMap((wk) => wk.contributionDays || []);
+
+  // Compute real longest streak, current streak, and peak day
+  let longestStreak = 0;
+  let running = 0;
+  let peakCount = 0;
+  let peakDate = "";
+  for (const d of allDays) {
+    const c = d.contributionCount || 0;
+    if (c > peakCount) {
+      peakCount = c;
+      peakDate = d.date;
+    }
+    if (c > 0) {
+      running += 1;
+      if (running > longestStreak) longestStreak = running;
+    } else {
+      running = 0;
+    }
+  }
+  let currentStreak = 0;
+  for (let i = allDays.length - 1; i >= 0; i--) {
+    const c = allDays[i].contributionCount || 0;
+    if (c > 0) {
+      currentStreak += 1;
+    } else if (i === allDays.length - 1) {
+      // Allow today to still be 0 if user hasn't pushed yet today
+      continue;
+    } else {
+      break;
+    }
+  }
+
+  const HEAT_COLORS = ["#181614", "#4D2006", "#8A3804", "#CC5200", "#FF6600"];
+  function heatColor(count) {
+    if (count <= 0) return HEAT_COLORS[0];
+    if (count <= 2) return HEAT_COLORS[1];
+    if (count <= 5) return HEAT_COLORS[2];
+    if (count <= 10) return HEAT_COLORS[3];
+    return HEAT_COLORS[4];
+  }
+
+  const cellW = 15;
+  const cellH = 12;
+  const gapX = 4;
+  const gapY = 3;
+  const gridX = bx + 78; // 88px -> 53 weeks * 19 - 4 = 1003px -> ends at 1091px (flush with cards!)
+  const gridY = by + hdrH + 30; // 76px
+  const MONTHS = ["JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SEP", "OCT", "NOV", "DEC"];
+
+  const monthLabels = [];
+  let lastMonth = -1;
+  const cells = [];
+
+  weeks.forEach((wk, wi) => {
+    const wx = gridX + wi * (cellW + gapX);
+    const firstDay = (wk.contributionDays || [])[0];
+    if (firstDay?.date) {
+      const m = Number(firstDay.date.slice(5, 7)) - 1;
+      if (m !== lastMonth && wi < weeks.length - 1) {
+        if (wi > 0 || Number(firstDay.date.slice(8, 10)) <= 14) {
+          monthLabels.push(
+            `<text x="${wx}" y="${gridY - 10}" fill="#A69E92" font-family="${MONO}" font-size="9.5" letter-spacing="0.6">${MONTHS[m]}</text>`
+          );
+          lastMonth = m;
+        }
+      }
+    }
+
+    for (const day of wk.contributionDays || []) {
+      const wy = gridY + day.weekday * (cellH + gapY);
+      const count = day.contributionCount || 0;
+      const fill = heatColor(count);
+      const stroke = count > 0 ? "none" : "rgba(245,240,230,0.06)";
+      cells.push(
+        `<rect x="${wx}" y="${wy}" width="${cellW}" height="${cellH}" fill="${fill}"${stroke !== "none" ? ` stroke="${stroke}" stroke-width="0.75"` : ""} shape-rendering="crispEdges"/>`
+      );
+    }
+  });
+
+  const gridEndX = gridX + weeks.length * (cellW + gapX) - gapX;
+  const dividerY = gridY + 7 * (cellH + gapY) + 10;
+  const footerY = dividerY + 21;
+
+  // Legend blocks aligned flush right to gridEndX
+  const legendStartX = gridEndX - 134;
+  const legendSquares = HEAT_COLORS.map((c, idx) => {
+    const lx = legendStartX + 34 + idx * 14;
+    return `<rect x="${lx}" y="${footerY - 9}" width="10" height="10" fill="${c}" stroke="rgba(245,240,230,0.16)" stroke-width="0.75" shape-rendering="crispEdges"/>`;
+  }).join("");
+
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" fill="none" role="img" aria-label="Bobogeng 52-Week Amber CRT Contribution Heatmap">
+  <style>
+    .outer-bg { fill: #0B0A09; }
+    .chassis-frame { fill: #11100E; stroke: rgba(245,240,230,0.16); }
+    @media (prefers-color-scheme: light) {
+      .outer-bg { fill: transparent; }
+      .chassis-frame { fill: #11100E; stroke: #2B2723; }
+    }
+    @keyframes hm-beam {
+      0% { transform: translateX(-260px); opacity: 0; }
+      12% { opacity: 0.7; }
+      88% { opacity: 0.7; }
+      100% { transform: translateX(1160px); opacity: 0; }
+    }
+    .hm-beam { animation: hm-beam 8s linear infinite; }
+    @media (prefers-reduced-motion: reduce) {
+      .hm-beam { animation: none; }
+    }
+  </style>
+  <defs>
+    <clipPath id="hmHdrClip"><rect x="${bx}" y="${by}" width="${bw}" height="${hdrH}"/></clipPath>
+    <pattern id="hmHatch" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="14" stroke="rgba(245,240,230,0.05)" stroke-width="1"/>
+    </pattern>
+    <pattern id="hmTicks" width="12" height="6" patternUnits="userSpaceOnUse">
+      <rect x="5" y="0" width="1" height="6" fill="rgba(245,240,230,0.16)"/>
+    </pattern>
+    <linearGradient id="hmGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#FF6600" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#FF6600" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#FF6600" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="${w}" height="${h}" class="outer-bg"/>
+  <rect x="${bx}" y="${by}" width="${bw}" height="${bh}" class="chassis-frame" stroke-width="1"/>
+  <rect x="${bx}" y="${by}" width="${bw}" height="${hdrH}" fill="#0B0A09"/>
+  <rect x="${bx}" y="${by}" width="${bw}" height="${hdrH}" fill="url(#hmHatch)"/>
+  <g clip-path="url(#hmHdrClip)">
+    <rect x="0" y="${by + hdrH - 1.5}" width="220" height="1.5" fill="url(#hmGrad)" class="hm-beam"/>
+  </g>
+  <line x1="${bx}" y1="${by + hdrH}" x2="${bx + bw}" y2="${by + hdrH}" stroke="rgba(245,240,230,0.14)" stroke-width="1"/>
+
+  <rect x="${bx + 18}" y="${by + 15}" width="7" height="7" fill="#FF6600"/>
+  <text x="${bx + 34}" y="${by + 22}" fill="#F5F0E6" font-family="${MONO}" font-size="11.5" font-weight="600" letter-spacing="0.8">CONTRIBUTION MATRIX // 52-WEEK ACTIVITY LOG</text>
+  <text x="${bx + bw - 48}" y="${by + 22}" text-anchor="end" fill="#A69E92" font-family="${MONO}" font-size="10.5" letter-spacing="0.7">${esc(fmtNum(data.totalContributions))} EVENTS · 365 DAYS</text>
+  <rect x="${bx + bw - 34}" y="${by + 12}" width="1" height="12" fill="rgba(245,240,230,0.4)"/>
+  <rect x="${bx + bw - 29}" y="${by + 12}" width="1" height="12" fill="rgba(245,240,230,0.4)"/>
+  <rect x="${bx + bw - 24}" y="${by + 12}" width="1" height="12" fill="rgba(245,240,230,0.4)"/>
+
+  ${monthLabels.join("")}
+  <text x="${bx + 28}" y="${gridY + 1 * (cellH + gapY) + 9}" fill="#A69E92" font-family="${MONO}" font-size="9.5">MON</text>
+  <text x="${bx + 28}" y="${gridY + 3 * (cellH + gapY) + 9}" fill="#A69E92" font-family="${MONO}" font-size="9.5">WED</text>
+  <text x="${bx + 28}" y="${gridY + 5 * (cellH + gapY) + 9}" fill="#A69E92" font-family="${MONO}" font-size="9.5">FRI</text>
+
+  ${cells.join("")}
+
+  <line x1="${bx + 28}" y1="${dividerY}" x2="${gridEndX}" y2="${dividerY}" stroke="rgba(245,240,230,0.1)" stroke-dasharray="3 3"/>
+  <text x="${bx + 28}" y="${footerY}" fill="#A69E92" font-family="${MONO}" font-size="10">STREAK: <tspan fill="#FF6600" font-size="10.5" font-weight="600">${currentStreak}d CURRENT</tspan>  ·  <tspan fill="#F5F0E6" font-size="10.5">${longestStreak}d LONGEST</tspan>  ·  PEAK DAY: <tspan fill="#4CC38A" font-size="10.5" font-weight="600">${peakCount} EVENTS</tspan> (${esc(peakDate)})</text>
+
+  <text x="${legendStartX}" y="${footerY}" fill="#A69E92" font-family="${MONO}" font-size="9.5">LESS</text>
+  ${legendSquares}
+  <text x="${gridEndX}" y="${footerY}" text-anchor="end" fill="#A69E92" font-family="${MONO}" font-size="9.5">MORE</text>
+
+  <line x1="${bx}" y1="${by + bh - 8}" x2="${bx + bw}" y2="${by + bh - 8}" stroke="rgba(245,240,230,0.12)" stroke-width="1"/>
+  <rect x="${bx + 1}" y="${by + bh - 7}" width="${bw - 2}" height="6" fill="#0B0A09"/>
+  <rect x="${bx + 1}" y="${by + bh - 7}" width="${bw - 2}" height="6" fill="url(#hmTicks)"/>
+
+  ${crosshair(bx, by)}
+  ${crosshair(bx + bw, by)}
+  ${crosshair(bx, by + bh)}
+  ${crosshair(bx + bw, by + bh)}
+</svg>
+`;
+}
+
 const data = await fetchTelemetry();
 mkdirSync(path.dirname(OUT_FILE), { recursive: true });
 writeFileSync(OUT_FILE, renderSvg(data), "utf8");
-console.log("Generated", OUT_FILE, data);
+writeFileSync(HEATMAP_FILE, renderHeatmapSvg(data), "utf8");
+console.log("Generated", OUT_FILE, "and", HEATMAP_FILE, {
+  totalContributions: data.totalContributions,
+  totalCommits: data.totalCommits,
+  publicRepos: data.publicRepos,
+  totalPrs: data.totalPrs,
+  weeks: data.calendarWeeks.length,
+  latestRepo: data.latestRepo,
+});

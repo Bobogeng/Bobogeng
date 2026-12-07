@@ -18,6 +18,12 @@
   <img src="./assets/github-telemetry.svg" alt="Live GitHub Telemetry — Contributions, Commits, PRs, Public Repos & Segmented VU Language Bar" width="1120" height="224" />
 </a>
 
+<br />
+
+<a href="https://github.com/Bobogeng">
+  <img src="./assets/contribution-heatmap.svg" alt="52-Week Amber CRT Contribution Heatmap Matrix" width="1120" height="250" />
+</a>
+
 </div>
 
 ---
