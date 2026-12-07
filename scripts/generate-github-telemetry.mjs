@@ -231,33 +231,69 @@ function renderSvg(data) {
   const PALETTE = ["#FF6600", "#F5F0E6", "#4CC38A", "#CC5200", "#A69E92", "#6E6860"];
   const barX = rightX + 16;
   const barY = topY + 42;
-  const barW = rightW - 32;
+  const barW = rightW - 32; // 546px exact
   const barH = 14;
 
-  let curX = barX;
-  const segRects = data.languages
-    .map((lang, i) => {
-      const segW = i === data.languages.length - 1 ? Math.max(4, barX + barW - curX) : Math.max(6, Math.round(barW * lang.ratio));
-      const fill = PALETTE[i % PALETTE.length];
-      const rect = `<rect x="${curX}" y="${barY}" width="${segW}" height="${barH}" fill="${fill}"/>`;
-      curX += segW;
-      return rect;
-    })
-    .join("");
+  // Exact discrete LED cell grid inside recessed bezel:
+  // 2px symmetrical inset -> 542px inner width = 68 cells * 6px + 67 gaps * 2px = 542px
+  const totalCells = 68;
+  const cellW = 6;
+  const cellGap = 2;
+  const cellH = barH - 4;
+  const innerX = barX + 2;
+  const innerY = barY + 2;
 
+  // Allocate exact integer LED cells per language (min 1 cell each, exact sum === totalCells)
+  const rawCounts = data.languages.map((lang) => Math.max(1, lang.ratio * totalCells));
+  const counts = rawCounts.map((v) => Math.floor(v));
+  let diff = totalCells - counts.reduce((a, b) => a + b, 0);
+  if (diff > 0) {
+    const order = rawCounts
+      .map((v, i) => ({ i, rem: v - Math.floor(v) }))
+      .sort((a, b) => b.rem - a.rem);
+    for (let k = 0; k < diff; k++) counts[order[k % order.length].i] += 1;
+  } else if (diff < 0) {
+    const order = counts
+      .map((c, i) => ({ i, c }))
+      .sort((a, b) => b.c - a.c);
+    let k = 0;
+    while (diff < 0 && k < 200) {
+      const idx = order[k % order.length].i;
+      if (counts[idx] > 1) {
+        counts[idx] -= 1;
+        diff += 1;
+      }
+      k += 1;
+    }
+  }
+
+  const ledCells = [];
+  let cellIdx = 0;
+  data.languages.forEach((_, langIdx) => {
+    const fill = PALETTE[langIdx % PALETTE.length];
+    for (let c = 0; c < counts[langIdx]; c++) {
+      const cx = innerX + cellIdx * (cellW + cellGap);
+      ledCells.push(`<rect x="${cx}" y="${innerY}" width="${cellW}" height="${cellH}" fill="${fill}"/>`);
+      cellIdx += 1;
+    }
+  });
+  const segRects = ledCells.join("");
+
+  // 3 balanced legend columns spanning exact barW (546px): 3 * 166px + 2 * 24px = 546px
   const legendCols = 3;
-  const colW = Math.floor(barW / legendCols);
+  const colGap = 24;
+  const colW = Math.floor((barW - colGap * (legendCols - 1)) / legendCols);
   const legendSvg = data.languages
     .map((lang, i) => {
       const col = i % legendCols;
       const row = Math.floor(i / legendCols);
-      const lx = barX + col * colW;
+      const lx = barX + col * (colW + colGap);
       const ly = barY + 34 + row * 22;
       const fill = PALETTE[i % PALETTE.length];
       return `
       <rect x="${lx}" y="${ly - 7}" width="7" height="7" fill="${fill}"/>
       <text x="${lx + 13}" y="${ly}" fill="#F5F0E6" font-family="${MONO}" font-size="10.5">${esc(lang.name)}</text>
-      <text x="${lx + colW - 14}" y="${ly}" text-anchor="end" fill="#A69E92" font-family="${MONO}" font-size="10">${lang.pct.toFixed(1)}%</text>`;
+      <text x="${lx + colW}" y="${ly}" text-anchor="end" fill="#A69E92" font-family="${MONO}" font-size="10">${lang.pct.toFixed(1)}%</text>`;
     })
     .join("");
 
@@ -292,9 +328,6 @@ function renderSvg(data) {
     </pattern>
     <pattern id="gtTicks" width="12" height="6" patternUnits="userSpaceOnUse">
       <rect x="5" y="0" width="1" height="6" fill="rgba(245,240,230,0.16)"/>
-    </pattern>
-    <pattern id="gtLedMask" width="7" height="14" patternUnits="userSpaceOnUse">
-      <rect x="5" y="0" width="2" height="14" fill="#0B0A09" opacity="0.92"/>
     </pattern>
     <linearGradient id="gtBeam" x1="0" y1="0" x2="1" y2="0">
       <stop offset="0%" stop-color="#FF6600" stop-opacity="0"/>
@@ -332,7 +365,6 @@ function renderSvg(data) {
 
     <rect x="${barX}" y="${barY}" width="${barW}" height="${barH}" fill="#0B0A09" stroke="rgba(245,240,230,0.16)" stroke-width="1"/>
     ${segRects}
-    <rect x="${barX}" y="${barY}" width="${barW}" height="${barH}" fill="url(#gtLedMask)"/>
     ${legendSvg}
 
     <line x1="${rightX + 16}" y1="${topY + rightH - 27}" x2="${rightX + rightW - 16}" y2="${topY + rightH - 27}" stroke="rgba(245,240,230,0.1)" stroke-dasharray="3 3"/>
