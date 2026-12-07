@@ -62,7 +62,7 @@
       <rect x="28" y="62" width="228" height="66" fill="#181614" stroke="rgba(255,102,0,0.48)" stroke-width="1"/>
       <text x="42" y="82" fill="#A69E92" font-family="ui-monospace, SFMono-Regular, 'Cascadia Mono', 'JetBrains Mono', Menlo, Monaco, Consolas, monospace" font-size="9.5" letter-spacing="0.7">G-01 // 1Y ACTIVITY</text>
       <rect x="238" y="75" width="5" height="5" fill="#FF6600"/>
-      <text x="42" y="112" fill="#FF6600" font-family="ui-monospace, SFMono-Regular, 'Cascadia Mono', 'JetBrains Mono', Menlo, Monaco, Consolas, monospace" font-size="25" font-weight="700">1,235</text>
+      <text x="42" y="112" fill="#FF6600" font-family="ui-monospace, SFMono-Regular, 'Cascadia Mono', 'JetBrains Mono', Menlo, Monaco, Consolas, monospace" font-size="25" font-weight="700">1,236</text>
       <text x="242" y="111" text-anchor="end" fill="#CBC3B6" font-family="ui-monospace, SFMono-Regular, 'Cascadia Mono', 'JetBrains Mono', Menlo, Monaco, Consolas, monospace" font-size="9.5" letter-spacing="0.5">CONTRIBUTIONS</text>
     </g>
     <g>
@@ -70,7 +70,7 @@
       <rect x="268" y="62" width="228" height="66" fill="#181614" stroke="rgba(245,240,230,0.16)" stroke-width="1"/>
       <text x="282" y="82" fill="#A69E92" font-family="ui-monospace, SFMono-Regular, 'Cascadia Mono', 'JetBrains Mono', Menlo, Monaco, Consolas, monospace" font-size="9.5" letter-spacing="0.7">G-02 // 1Y COMMITS</text>
       <rect x="478" y="75" width="5" height="5" fill="rgba(245,240,230,0.35)"/>
-      <text x="282" y="112" fill="#F5F0E6" font-family="ui-monospace, SFMono-Regular, 'Cascadia Mono', 'JetBrains Mono', Menlo, Monaco, Consolas, monospace" font-size="25" font-weight="700">978</text>
+      <text x="282" y="112" fill="#F5F0E6" font-family="ui-monospace, SFMono-Regular, 'Cascadia Mono', 'JetBrains Mono', Menlo, Monaco, Consolas, monospace" font-size="25" font-weight="700">1,210</text>
       <text x="482" y="111" text-anchor="end" fill="#CBC3B6" font-family="ui-monospace, SFMono-Regular, 'Cascadia Mono', 'JetBrains Mono', Menlo, Monaco, Consolas, monospace" font-size="9.5" letter-spacing="0.5">COMMITS</text>
     </g>
     <g>
@@ -78,7 +78,7 @@
       <rect x="28" y="140" width="228" height="66" fill="#181614" stroke="rgba(245,240,230,0.16)" stroke-width="1"/>
       <text x="42" y="160" fill="#A69E92" font-family="ui-monospace, SFMono-Regular, 'Cascadia Mono', 'JetBrains Mono', Menlo, Monaco, Consolas, monospace" font-size="9.5" letter-spacing="0.7">G-03 // SHIPPED CODE</text>
       <rect x="238" y="153" width="5" height="5" fill="rgba(245,240,230,0.35)"/>
-      <text x="42" y="190" fill="#F5F0E6" font-family="ui-monospace, SFMono-Regular, 'Cascadia Mono', 'JetBrains Mono', Menlo, Monaco, Consolas, monospace" font-size="25" font-weight="700">274</text>
+      <text x="42" y="190" fill="#F5F0E6" font-family="ui-monospace, SFMono-Regular, 'Cascadia Mono', 'JetBrains Mono', Menlo, Monaco, Consolas, monospace" font-size="25" font-weight="700">24</text>
       <text x="242" y="189" text-anchor="end" fill="#CBC3B6" font-family="ui-monospace, SFMono-Regular, 'Cascadia Mono', 'JetBrains Mono', Menlo, Monaco, Consolas, monospace" font-size="9.5" letter-spacing="0.5">PULL REQUESTS</text>
     </g>
     <g>
