@@ -59,7 +59,7 @@
       <rect x="28" y="62" width="228" height="66" fill="#181614" stroke="rgba(255,102,0,0.48)" stroke-width="1"/>
       <text x="42" y="82" fill="#A69E92" font-family="ui-monospace, SFMono-Regular, 'Cascadia Mono', 'JetBrains Mono', Menlo, Monaco, Consolas, monospace" font-size="9.5" letter-spacing="0.7">G-01 // 1Y ACTIVITY</text>
       <rect x="238" y="75" width="5" height="5" fill="#FF6600"/>
-      <text x="42" y="112" fill="#FF6600" font-family="ui-monospace, SFMono-Regular, 'Cascadia Mono', 'JetBrains Mono', Menlo, Monaco, Consolas, monospace" font-size="25" font-weight="700">1,241</text>
+      <text x="42" y="112" fill="#FF6600" font-family="ui-monospace, SFMono-Regular, 'Cascadia Mono', 'JetBrains Mono', Menlo, Monaco, Consolas, monospace" font-size="25" font-weight="700">1,242</text>
       <text x="242" y="111" text-anchor="end" fill="#CBC3B6" font-family="ui-monospace, SFMono-Regular, 'Cascadia Mono', 'JetBrains Mono', Menlo, Monaco, Consolas, monospace" font-size="9.5" letter-spacing="0.5">CONTRIBUTIONS</text>
     </g>
     <g>
@@ -67,7 +67,7 @@
       <rect x="268" y="62" width="228" height="66" fill="#181614" stroke="rgba(245,240,230,0.16)" stroke-width="1"/>
       <text x="282" y="82" fill="#A69E92" font-family="ui-monospace, SFMono-Regular, 'Cascadia Mono', 'JetBrains Mono', Menlo, Monaco, Consolas, monospace" font-size="9.5" letter-spacing="0.7">G-02 // 1Y COMMITS</text>
       <rect x="478" y="75" width="5" height="5" fill="rgba(245,240,230,0.35)"/>
-      <text x="282" y="112" fill="#F5F0E6" font-family="ui-monospace, SFMono-Regular, 'Cascadia Mono', 'JetBrains Mono', Menlo, Monaco, Consolas, monospace" font-size="25" font-weight="700">984</text>
+      <text x="282" y="112" fill="#F5F0E6" font-family="ui-monospace, SFMono-Regular, 'Cascadia Mono', 'JetBrains Mono', Menlo, Monaco, Consolas, monospace" font-size="25" font-weight="700">985</text>
       <text x="482" y="111" text-anchor="end" fill="#CBC3B6" font-family="ui-monospace, SFMono-Regular, 'Cascadia Mono', 'JetBrains Mono', Menlo, Monaco, Consolas, monospace" font-size="9.5" letter-spacing="0.5">COMMITS</text>
     </g>
     <g>
@@ -101,13 +101,13 @@
     
       <rect x="530" y="131" width="7" height="7" fill="#FF6600"/>
       <text x="543" y="138" fill="#F5F0E6" font-family="ui-monospace, SFMono-Regular, 'Cascadia Mono', 'JetBrains Mono', Menlo, Monaco, Consolas, monospace" font-size="10.5">JavaScript</text>
-      <text x="696" y="138" text-anchor="end" fill="#A69E92" font-family="ui-monospace, SFMono-Regular, 'Cascadia Mono', 'JetBrains Mono', Menlo, Monaco, Consolas, monospace" font-size="10">67.5%</text>
+      <text x="696" y="138" text-anchor="end" fill="#A69E92" font-family="ui-monospace, SFMono-Regular, 'Cascadia Mono', 'JetBrains Mono', Menlo, Monaco, Consolas, monospace" font-size="10">67.4%</text>
       <rect x="720" y="131" width="7" height="7" fill="#F5F0E6"/>
       <text x="733" y="138" fill="#F5F0E6" font-family="ui-monospace, SFMono-Regular, 'Cascadia Mono', 'JetBrains Mono', Menlo, Monaco, Consolas, monospace" font-size="10.5">PHP</text>
-      <text x="886" y="138" text-anchor="end" fill="#A69E92" font-family="ui-monospace, SFMono-Regular, 'Cascadia Mono', 'JetBrains Mono', Menlo, Monaco, Consolas, monospace" font-size="10">30.6%</text>
+      <text x="886" y="138" text-anchor="end" fill="#A69E92" font-family="ui-monospace, SFMono-Regular, 'Cascadia Mono', 'JetBrains Mono', Menlo, Monaco, Consolas, monospace" font-size="10">30.5%</text>
       <rect x="910" y="131" width="7" height="7" fill="#4CC38A"/>
       <text x="923" y="138" fill="#F5F0E6" font-family="ui-monospace, SFMono-Regular, 'Cascadia Mono', 'JetBrains Mono', Menlo, Monaco, Consolas, monospace" font-size="10.5">TypeScript</text>
-      <text x="1076" y="138" text-anchor="end" fill="#A69E92" font-family="ui-monospace, SFMono-Regular, 'Cascadia Mono', 'JetBrains Mono', Menlo, Monaco, Consolas, monospace" font-size="10">1.7%</text>
+      <text x="1076" y="138" text-anchor="end" fill="#A69E92" font-family="ui-monospace, SFMono-Regular, 'Cascadia Mono', 'JetBrains Mono', Menlo, Monaco, Consolas, monospace" font-size="10">1.8%</text>
       <rect x="530" y="153" width="7" height="7" fill="#D99B52"/>
       <text x="543" y="160" fill="#F5F0E6" font-family="ui-monospace, SFMono-Regular, 'Cascadia Mono', 'JetBrains Mono', Menlo, Monaco, Consolas, monospace" font-size="10.5">Blade</text>
       <text x="696" y="160" text-anchor="end" fill="#A69E92" font-family="ui-monospace, SFMono-Regular, 'Cascadia Mono', 'JetBrains Mono', Menlo, Monaco, Consolas, monospace" font-size="10">0.1%</text>
