@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="104" height="34" viewBox="0 0 104 34" fill="none" role="img" aria-label="EMAIL ↗">
+  <style>
+    .btn-shadow { fill: #060504; }
+    @media (prefers-color-scheme: light) {
+      .btn-shadow { fill: rgba(17,16,14,0.28); }
+    }
+  </style>
+  <polygon points="2,2 95,2 104,11 104,34 2,34" class="btn-shadow"/>
+  <polygon points="0,0 93,0 102,9 102,32 0,32" fill="rgba(245,240,230,0.26)"/>
+  <polygon points="1,1 92.5,1 101,9.5 101,31 1,31" fill="#181614"/>
+  <rect x="12" y="13" width="5" height="5" fill="#4CC38A"/>
+  <text x="24" y="19.5" fill="#F5F0E6" font-family="ui-monospace, SFMono-Regular, 'Cascadia Mono', 'JetBrains Mono', Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="600" letter-spacing="0.5">EMAIL ↗</text>
+</svg>

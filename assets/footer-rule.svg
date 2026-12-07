@@ -1,105 +1,57 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1120" height="62" viewBox="0 0 1120 62" fill="none" role="img" aria-label="Bobogeng Status Bar">
-  <rect width="1120" height="62" fill="#0B0A09"/>
-  <rect x="10" y="10" width="1100" height="42" fill="#11100E" stroke="rgba(245,240,230,0.16)" stroke-width="1"/>
+  <style>
+    
+    .outer-bg { fill: #0B0A09; }
+    .chassis-frame { fill: #11100E; stroke: rgba(245,240,230,0.16); }
+    @media (prefers-color-scheme: light) {
+      .outer-bg { fill: transparent; }
+      .chassis-frame { fill: #11100E; stroke: #2B2723; }
+    }
+
+    @keyframes signal-pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.32; }
+    }
+    @keyframes ruler-scan {
+      0% { transform: translateX(-180px); }
+      100% { transform: translateX(1140px); }
+    }
+    .signal-led { animation: signal-pulse 2.2s ease-in-out infinite; }
+    .ruler-led { animation: ruler-scan 4.8s steps(36, end) infinite; }
+    @media (prefers-reduced-motion: reduce) {
+      .signal-led, .ruler-led { animation: none; }
+    }
+  </style>
+  <defs>
+    <clipPath id="rulerClip">
+      <rect x="11" y="11" width="1098" height="6"/>
+    </clipPath>
+    <pattern id="ftTicks" width="12" height="6" patternUnits="userSpaceOnUse">
+      <rect x="5" y="0" width="1" height="6" fill="rgba(245,240,230,0.16)"/>
+    </pattern>
+    <pattern id="ftMask" width="12" height="6" patternUnits="userSpaceOnUse">
+      <rect x="4" y="0" width="2.5" height="6" fill="#0B0A09" opacity="0.95"/>
+    </pattern>
+    <linearGradient id="rulerAmber" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#FF6600" stop-opacity="0"/>
+      <stop offset="35%" stop-color="#FF6600" stop-opacity="0.95"/>
+      <stop offset="65%" stop-color="#FF6600" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#FF6600" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect width="1120" height="62" class="outer-bg"/>
+  <rect x="10" y="10" width="1100" height="42" class="chassis-frame" stroke-width="1"/>
   <rect x="11" y="11" width="1098" height="6" fill="#0B0A09"/>
-  <g>
-    <rect x="20" y="11" width="1" height="6" fill="rgba(245,240,230,0.16)"/>
-    <rect x="32" y="11" width="1" height="6" fill="rgba(245,240,230,0.16)"/>
-    <rect x="44" y="11" width="1" height="6" fill="rgba(245,240,230,0.16)"/>
-    <rect x="56" y="11" width="1" height="6" fill="rgba(245,240,230,0.16)"/>
-    <rect x="68" y="11" width="1" height="6" fill="rgba(245,240,230,0.16)"/>
-    <rect x="80" y="11" width="1" height="6" fill="rgba(245,240,230,0.16)"/>
-    <rect x="92" y="11" width="1" height="6" fill="rgba(245,240,230,0.16)"/>
-    <rect x="104" y="11" width="1" height="6" fill="rgba(245,240,230,0.16)"/>
-    <rect x="116" y="11" width="1" height="6" fill="rgba(245,240,230,0.16)"/>
-    <rect x="128" y="11" width="1" height="6" fill="rgba(245,240,230,0.16)"/>
-    <rect x="140" y="11" width="1" height="6" fill="rgba(245,240,230,0.16)"/>
-    <rect x="152" y="11" width="1" height="6" fill="rgba(245,240,230,0.16)"/>
-    <rect x="164" y="11" width="1" height="6" fill="rgba(245,240,230,0.16)"/>
-    <rect x="176" y="11" width="1" height="6" fill="rgba(245,240,230,0.16)"/>
-    <rect x="188" y="11" width="1" height="6" fill="rgba(245,240,230,0.16)"/>
-    <rect x="200" y="11" width="1" height="6" fill="rgba(245,240,230,0.16)"/>
-    <rect x="212" y="11" width="1" height="6" fill="rgba(245,240,230,0.16)"/>
-    <rect x="224" y="11" width="1" height="6" fill="rgba(245,240,230,0.16)"/>
-    <rect x="236" y="11" width="1" height="6" fill="rgba(245,240,230,0.16)"/>
-    <rect x="248" y="11" width="1" height="6" fill="rgba(245,240,230,0.16)"/>
-    <rect x="260" y="11" width="1" height="6" fill="rgba(245,240,230,0.16)"/>
-    <rect x="272" y="11" width="1" height="6" fill="rgba(245,240,230,0.16)"/>
-    <rect x="284" y="11" width="1" height="6" fill="rgba(245,240,230,0.16)"/>
-    <rect x="296" y="11" width="1" height="6" fill="rgba(245,240,230,0.16)"/>
-    <rect x="308" y="11" width="1" height="6" fill="rgba(245,240,230,0.16)"/>
-    <rect x="320" y="11" width="1" height="6" fill="rgba(245,240,230,0.16)"/>
-    <rect x="332" y="11" width="1" height="6" fill="rgba(245,240,230,0.16)"/>
-    <rect x="344" y="11" width="1" height="6" fill="rgba(245,240,230,0.16)"/>
-    <rect x="356" y="11" width="1" height="6" fill="rgba(245,240,230,0.16)"/>
-    <rect x="368" y="11" width="1" height="6" fill="rgba(245,240,230,0.16)"/>
-    <rect x="380" y="11" width="1" height="6" fill="rgba(245,240,230,0.16)"/>
-    <rect x="392" y="11" width="1" height="6" fill="rgba(245,240,230,0.16)"/>
-    <rect x="404" y="11" width="1" height="6" fill="rgba(245,240,230,0.16)"/>
-    <rect x="416" y="11" width="1" height="6" fill="rgba(245,240,230,0.16)"/>
-    <rect x="428" y="11" width="1" height="6" fill="rgba(245,240,230,0.16)"/>
-    <rect x="440" y="11" width="1" height="6" fill="rgba(245,240,230,0.16)"/>
-    <rect x="452" y="11" width="1" height="6" fill="rgba(245,240,230,0.16)"/>
-    <rect x="464" y="11" width="1" height="6" fill="rgba(245,240,230,0.16)"/>
-    <rect x="476" y="11" width="1" height="6" fill="rgba(245,240,230,0.16)"/>
-    <rect x="488" y="11" width="1" height="6" fill="rgba(245,240,230,0.16)"/>
-    <rect x="500" y="11" width="1" height="6" fill="rgba(245,240,230,0.16)"/>
-    <rect x="512" y="11" width="1" height="6" fill="rgba(245,240,230,0.16)"/>
-    <rect x="524" y="11" width="1" height="6" fill="rgba(245,240,230,0.16)"/>
-    <rect x="536" y="11" width="1" height="6" fill="rgba(245,240,230,0.16)"/>
-    <rect x="548" y="11" width="1" height="6" fill="rgba(245,240,230,0.16)"/>
-    <rect x="560" y="11" width="1" height="6" fill="rgba(245,240,230,0.16)"/>
-    <rect x="572" y="11" width="1" height="6" fill="rgba(245,240,230,0.16)"/>
-    <rect x="584" y="11" width="1" height="6" fill="rgba(245,240,230,0.16)"/>
-    <rect x="596" y="11" width="1" height="6" fill="rgba(245,240,230,0.16)"/>
-    <rect x="608" y="11" width="1" height="6" fill="rgba(245,240,230,0.16)"/>
-    <rect x="620" y="11" width="1" height="6" fill="rgba(245,240,230,0.16)"/>
-    <rect x="632" y="11" width="1" height="6" fill="rgba(245,240,230,0.16)"/>
-    <rect x="644" y="11" width="1" height="6" fill="rgba(245,240,230,0.16)"/>
-    <rect x="656" y="11" width="1" height="6" fill="rgba(245,240,230,0.16)"/>
-    <rect x="668" y="11" width="1" height="6" fill="rgba(245,240,230,0.16)"/>
-    <rect x="680" y="11" width="1" height="6" fill="rgba(245,240,230,0.16)"/>
-    <rect x="692" y="11" width="1" height="6" fill="rgba(245,240,230,0.16)"/>
-    <rect x="704" y="11" width="1" height="6" fill="rgba(245,240,230,0.16)"/>
-    <rect x="716" y="11" width="1" height="6" fill="rgba(245,240,230,0.16)"/>
-    <rect x="728" y="11" width="1" height="6" fill="rgba(245,240,230,0.16)"/>
-    <rect x="740" y="11" width="1" height="6" fill="rgba(245,240,230,0.16)"/>
-    <rect x="752" y="11" width="1" height="6" fill="rgba(245,240,230,0.16)"/>
-    <rect x="764" y="11" width="1" height="6" fill="rgba(245,240,230,0.16)"/>
-    <rect x="776" y="11" width="1" height="6" fill="rgba(245,240,230,0.16)"/>
-    <rect x="788" y="11" width="1" height="6" fill="rgba(245,240,230,0.16)"/>
-    <rect x="800" y="11" width="1" height="6" fill="rgba(245,240,230,0.16)"/>
-    <rect x="812" y="11" width="1" height="6" fill="rgba(245,240,230,0.16)"/>
-    <rect x="824" y="11" width="1" height="6" fill="rgba(245,240,230,0.16)"/>
-    <rect x="836" y="11" width="1" height="6" fill="rgba(245,240,230,0.16)"/>
-    <rect x="848" y="11" width="1" height="6" fill="rgba(245,240,230,0.16)"/>
-    <rect x="860" y="11" width="1" height="6" fill="rgba(245,240,230,0.16)"/>
-    <rect x="872" y="11" width="1" height="6" fill="rgba(245,240,230,0.16)"/>
-    <rect x="884" y="11" width="1" height="6" fill="rgba(245,240,230,0.16)"/>
-    <rect x="896" y="11" width="1" height="6" fill="rgba(245,240,230,0.16)"/>
-    <rect x="908" y="11" width="1" height="6" fill="rgba(245,240,230,0.16)"/>
-    <rect x="920" y="11" width="1" height="6" fill="rgba(245,240,230,0.16)"/>
-    <rect x="932" y="11" width="1" height="6" fill="rgba(245,240,230,0.16)"/>
-    <rect x="944" y="11" width="1" height="6" fill="rgba(245,240,230,0.16)"/>
-    <rect x="956" y="11" width="1" height="6" fill="rgba(245,240,230,0.16)"/>
-    <rect x="968" y="11" width="1" height="6" fill="rgba(245,240,230,0.16)"/>
-    <rect x="980" y="11" width="1" height="6" fill="rgba(245,240,230,0.16)"/>
-    <rect x="992" y="11" width="1" height="6" fill="rgba(245,240,230,0.16)"/>
-    <rect x="1004" y="11" width="1" height="6" fill="rgba(245,240,230,0.16)"/>
-    <rect x="1016" y="11" width="1" height="6" fill="rgba(245,240,230,0.16)"/>
-    <rect x="1028" y="11" width="1" height="6" fill="rgba(245,240,230,0.16)"/>
-    <rect x="1040" y="11" width="1" height="6" fill="rgba(245,240,230,0.16)"/>
-    <rect x="1052" y="11" width="1" height="6" fill="rgba(245,240,230,0.16)"/>
-    <rect x="1064" y="11" width="1" height="6" fill="rgba(245,240,230,0.16)"/>
-    <rect x="1076" y="11" width="1" height="6" fill="rgba(245,240,230,0.16)"/>
-    <rect x="1088" y="11" width="1" height="6" fill="rgba(245,240,230,0.16)"/>
-    <rect x="1100" y="11" width="1" height="6" fill="rgba(245,240,230,0.16)"/>
+  <rect x="11" y="11" width="1098" height="6" fill="url(#ftTicks)"/>
+  <g clip-path="url(#rulerClip)">
+    <rect x="0" y="11" width="160" height="6" fill="url(#rulerAmber)" class="ruler-led"/>
+    <rect x="11" y="11" width="1098" height="6" fill="url(#ftMask)"/>
   </g>
   <line x1="10" y1="18" x2="1110" y2="18" stroke="rgba(245,240,230,0.12)" stroke-width="1"/>
   <g transform="translate(28, 27) scale(0.82)">
     <path d="M23.78,14.3c.15-.75.22-1.52.22-2.3,0-1.48-.27-2.9-.76-4.21-.98-2.62-2.85-4.8-5.24-6.18-1.77-1.02-3.81-1.6-6-1.6s-4.23.58-6,1.6C3.61,2.99,1.74,5.17.76,7.79c-.49,1.31-.76,2.73-.76,4.21,0,.79.08,1.56.22,2.3c0,.03,0,.06.02.09c.12.57.27,1.12.46,1.66,0,.02.01.04.02.06.86,2.3,4.09,2.28,5,0,.45-1.12,1.08-1.81,1.78-1.81c.72,0,1.38.75,1.83,1.95c.4,1.06,1.41,1.75,2.54,1.74.05,0,.09,0,.14,0s.09,0,.14,0c1.13,0,2.14-.69,2.54-1.74.45-1.2,1.1-1.95,1.81-1.95c.7,0,1.32.69,1.77,1.81.88,2.18,3.94,2.32,4.92.18.05-.12.1-.24.15-.36.17-.5.32-1.02.42-1.54,0-.03,0-.06.01-.09ZM15.02,5.4c.98-.82,2.43-.69,3.25.28s.69,2.43-.28,3.25-2.43.69-3.25-.28c-.82-.98-.69-2.43.28-3.25ZM7.3,4.87c1.27-.11,2.39.83,2.5,2.1.11,1.27-.83,2.39-2.1,2.5-1.27.11-2.39-.83-2.5-2.1s.83-2.39,2.1-2.5Z" fill="#FF6600"/>
   </g>
-  <rect x="58" y="31" width="6" height="6" fill="#4CC38A"/>
+  <rect x="58" y="31" width="6" height="6" fill="#4CC38A" class="signal-led"/>
   <text x="72" y="38" fill="#F5F0E6" font-family="ui-monospace, SFMono-Regular, 'Cascadia Mono', 'JetBrains Mono', Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="600" letter-spacing="0.6">SIGNAL LOCKED</text>
   <text x="182" y="38" fill="#A69E92" font-family="ui-monospace, SFMono-Regular, 'Cascadia Mono', 'JetBrains Mono', Menlo, Monaco, Consolas, monospace" font-size="11" letter-spacing="0.4">·  OPEN FOR FULLSTACK, FLUTTER &amp; ODOO 19 CONSULTING</text>
   <text x="840" y="38" text-anchor="end" fill="#FF6600" font-family="ui-monospace, SFMono-Regular, 'Cascadia Mono', 'JetBrains Mono', Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="600" letter-spacing="0.6">BOBOGENG.COM</text>

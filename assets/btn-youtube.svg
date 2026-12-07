@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="116" height="34" viewBox="0 0 116 34" fill="none" role="img" aria-label="YOUTUBE ↗">
+  <style>
+    .btn-shadow { fill: #060504; }
+    @media (prefers-color-scheme: light) {
+      .btn-shadow { fill: rgba(17,16,14,0.28); }
+    }
+  </style>
+  <polygon points="2,2 107,2 116,11 116,34 2,34" class="btn-shadow"/>
+  <polygon points="0,0 105,0 114,9 114,32 0,32" fill="rgba(245,240,230,0.26)"/>
+  <polygon points="1,1 104.5,1 113,9.5 113,31 1,31" fill="#181614"/>
+  <rect x="12" y="13" width="5" height="5" fill="#F5F0E6"/>
+  <text x="24" y="19.5" fill="#F5F0E6" font-family="ui-monospace, SFMono-Regular, 'Cascadia Mono', 'JetBrains Mono', Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="600" letter-spacing="0.5">YOUTUBE ↗</text>
+</svg>

@@ -1,0 +1,39 @@
+name: Update Amber CRT Telemetry
+
+on:
+  schedule:
+    - cron: "17 0 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  telemetry:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout profile repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Generate live GitHub telemetry SVG
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_USERNAME: Bobogeng
+        run: node scripts/generate-github-telemetry.mjs
+
+      - name: Commit updated telemetry SVG if changed
+        run: |
+          if git diff --quiet assets/github-telemetry.svg; then
+            echo "No telemetry changes."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/github-telemetry.svg
+          git commit -m "chore(telemetry): refresh live GitHub telemetry SVG"
+          git push
