@@ -11,7 +11,7 @@
   <a href="https://bobogeng.com/resume"><img src="./assets/btn-resume.svg" alt="RESUME // CV" width="144" height="34" /></a>
   <a href="https://github.com/Bobogeng/me"><img src="./assets/btn-source.svg" alt="SOURCE // ME" width="148" height="34" /></a>
   <a href="https://www.linkedin.com/in/irsal-fathi-farhat"><img src="./assets/btn-linkedin.svg" alt="LINKEDIN" width="122" height="34" /></a>
-  <a href="https://youtube.com/@Bobogeng"><img src="./assets/btn-youtube.svg" alt="YOUTUBE" width="116" height="34" /></a>
+  <a href="https://www.youtube.com/@b0bogeng"><img src="./assets/btn-youtube.svg" alt="YOUTUBE" width="116" height="34" /></a>
   <a href="mailto:irsalfathifarhat@gmail.com"><img src="./assets/btn-email.svg" alt="EMAIL" width="104" height="34" /></a>
 </p>
 
