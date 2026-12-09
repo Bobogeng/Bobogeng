@@ -129,7 +129,17 @@ I'm **Irsal Fathi Farhat, S. Kom. (`@Bobogeng`)** — a Fullstack, Flutter, Odoo
 
 ---
 
-### `04 //` CREDENTIALS & SERVICE RECORD
+### `04 //` ENGINEERING NOTES ([`/notes`](https://bobogeng.com/notes) · [`/rss.xml`](https://bobogeng.com/rss.xml))
+
+| Topic | Field Log & Architecture Write-Up | Read |
+| :--- | :--- | :---: |
+| `ERP` | [Architecting 26+ Custom Odoo 19 Modules for Multi-Branch Automotive Operations](https://bobogeng.com/notes/odoo-19-multi-branch-automotive-erp) | `6 min` |
+| `Mobile` | [Solo-Building an Enterprise Flutter HRIS App with Clean Architecture, BLoC & GitLab CI](https://bobogeng.com/notes/flutter-clean-architecture-bloc-offline-hris) | `5 min` |
+| `Infra` | [Running Next.js 16 Standalone + Self-Hosted PostgreSQL 16 + Cloudflare on One VPS](https://bobogeng.com/notes/self-hosted-nextjs-16-docker-postgres-vps) | `5 min` |
+
+---
+
+### `05 //` CREDENTIALS & SERVICE RECORD
 
 | Year | Recognition / Certification | Issuer |
 | :--- | :--- | :--- |
