@@ -136,6 +136,8 @@ I'm **Irsal Fathi Farhat, S. Kom. (`@Bobogeng`)** — a Fullstack, Flutter, Odoo
 | `ERP` | [Architecting 26+ Custom Odoo 19 Modules for Multi-Branch Automotive Operations](https://bobogeng.com/notes/odoo-19-multi-branch-automotive-erp) | `6 min` |
 | `Mobile` | [Solo-Building an Enterprise Flutter HRIS App with Clean Architecture, BLoC & GitLab CI](https://bobogeng.com/notes/flutter-clean-architecture-bloc-offline-hris) | `5 min` |
 | `Infra` | [Running Next.js 16 Standalone + Self-Hosted PostgreSQL 16 + Cloudflare on One VPS](https://bobogeng.com/notes/self-hosted-nextjs-16-docker-postgres-vps) | `5 min` |
+| `Infra` | [Building a Zero-Bloat Windows Tray App with Tauri 2 & Rust for Multi-Account Isolation](https://bobogeng.com/notes/tauri-2-rust-multi-account-desktop-switcher) | `5 min` |
+| `Game` | [Shipping a Smooth 60 FPS Unity 6 URP Action-Roguelike to WebGL & Desktop](https://bobogeng.com/notes/unity-6-urp-webgl-action-roguelike-optimization) | `6 min` |
 
 ---
 
